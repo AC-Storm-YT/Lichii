@@ -400,9 +400,10 @@ void ConfigureGraphics::Setup(const ConfigurationShared::Builder& builder, bool 
                     post_shader_saved_index = 2;
                     post_shader_preset_combobox->insertItem(post_shader_saved_index,
                                                             tr("Custom effects"));
-                } else if (preset.UsingGlobal()) {
+                } else if (preset.UsingGlobal() && chain.UsingGlobal()) {
                     post_shader_preset_combobox->setCurrentIndex(0);
                 } else if (preset_name.empty()) {
+                    // No preset and an empty chain of the game's own.
                     post_shader_preset_combobox->setCurrentIndex(1);
                 } else {
                     const QString name = QString::fromStdString(preset_name);
