@@ -382,6 +382,7 @@ void ConfigureGraphics::Setup(const ConfigurationShared::Builder& builder, bool 
             } else {
                 // A game picks one of the saved presets; editing effects stays global.
                 post_shader_preset_combobox = new QComboBox(widget);
+                post_shader_preset_combobox->setObjectName(QStringLiteral("post_shader_preset"));
                 post_shader_preset_combobox->setToolTip(
                     tr("The effects preset this game loads when it starts."));
                 post_shader_preset_combobox->addItem(tr("Global preset"));
