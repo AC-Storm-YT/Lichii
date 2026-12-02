@@ -125,8 +125,6 @@ private:
 
 namespace {
 
-/// Keeps a press on the button that opened a menu from reopening it: the press closes the menu,
-/// and Qt would otherwise replay it to the button.
 /// The round profile button: the user's avatar in a ring, opening the profiles menu.
 class AvatarButton final : public QAbstractButton {
 public:
@@ -175,6 +173,8 @@ private:
     HoverFade hover{this};
 };
 
+/// Keeps a press on the button that opened a menu from reopening it: the press closes the menu,
+/// and Qt would otherwise replay it to the button.
 class MenuButtonPress final : public QObject {
 public:
     MenuButtonPress(QWidget* button_, QMenu* menu) : QObject(menu), button(button_) {}
